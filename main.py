@@ -88,9 +88,15 @@ def srch(b,sd,d,a,be,ply,hc):
   return 0
  mv.sort(key=ok)
  a0=a;best=-INF;bmv=mv[0]
+ fc=1
  for m in mv:
   nb,cp=do(b,m)
-  v=-srch(nb,"w"if sd=="b"else"b",d-1,-be,-a,ply+1,0 if cp else hc+1)
+  nx="w" if sd=="b" else "b";nh=0 if cp else hc+1
+  if fc:
+   v=-srch(nb,nx,d-1,-be,-a,ply+1,nh);fc=0
+  else:
+   v=-srch(nb,nx,d-1,-a-1,-a,ply+1,nh)
+   if a<v<be:v=-srch(nb,nx,d-1,-be,-a,ply+1,nh)
   if v>best:best=v;bmv=m
   if v>a:a=v
   if a>=be:break
